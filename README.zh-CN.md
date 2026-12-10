@@ -37,11 +37,11 @@ SubfinderGUI 是**外壳，不是重写**。所有查询都由你指定的 `subf
 ## 环境要求
 
 | | |
-|---|---|
-| 系统 | Windows 10 / 11。代码是跨平台的，但只在 Windows 上验证过。 |
-| 运行时 | [.NET 9 桌面运行时](https://dotnet.microsoft.com/download/dotnet/9.0)，或直接用自包含发布版 |
-| 引擎 | [subfinder](https://github.com/projectdiscovery/subfinder/releases) v2.x，开发与测试基于 **v2.17.0** |
-| 可选 | [httpx](https://github.com/projectdiscovery/httpx) 和 [nuclei](https://github.com/projectdiscovery/nuclei)，用于联动页 |
+|:--|:--|
+| **系统** | Windows 10 / 11。代码是跨平台的，但只在 Windows 上验证过。 |
+| **运行时** | [.NET 9 桌面运行时](https://dotnet.microsoft.com/download/dotnet/9.0)，或直接用自包含发布版 |
+| **引擎** | [subfinder](https://github.com/projectdiscovery/subfinder/releases) v2.x，开发与测试基于 **v2.17.0** |
+| **可选** | [httpx](https://github.com/projectdiscovery/httpx) 和 [nuclei](https://github.com/projectdiscovery/nuclei)，用于联动页 |
 
 应用**不下载也不内置**引擎，需要在「设置 → 引擎路径」里指向你自己的二进制。
 

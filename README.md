@@ -15,14 +15,14 @@ A desktop UI for [subfinder](https://github.com/projectdiscovery/subfinder) — 
 
 SubfinderGUI is a **shell, not a reimplementation**. Every lookup is performed by the `subfinder` binary you point it at — the app never talks to a passive source itself. What it adds is everything the CLI leaves to you:
 
-- results as a live, sortable table with source, IP and status columns
+- results as a live table with source, IP and discovery-time columns
 - structured analysis by source, prefix and depth
 - run history in SQLite, with a diff against the previous run
 - API key management for all 54 sources, driven by the engine's own catalog
 
 ## Features
 
-**Scan** — one target per line, or import a file. Three presets (`Fast`, `Deep`, `Free only`), source mode (`All` / `Include` / `Exclude`), rate limit, threads, per-request timeout, max runtime, max results, recursion, proxy, custom resolvers, active-only, IP resolution, and match/filter regex. Results stream in as the engine prints them; the table stays responsive at tens of thousands of rows. Search, copy, and export to `txt` / `csv` / `jsonl`.
+**Scan** — one target per line, or import a file. Three presets (`Fast`, `Deep`, `Free only`), source mode (`All` / `Include` / `Exclude`), rate limit, threads, per-request timeout, max runtime, max results, recursion, proxy, custom resolvers, active-only, IP resolution, and match/filter regex. Results stream in as the engine prints them; the table stays responsive well past ten thousand rows. Search, copy, and export to `txt` / `csv` / `jsonl`.
 
 **Analysis** — totals for subdomains, sources, resolved IPs and alive hosts, plus three distributions: source contribution, prefix clusters, and subdomain depth. One-click rules for sensitive prefixes (`dev`, `staging`, `admin`, …), deep subdomains, resolved hosts and alive hosts, combined with a free-text query.
 
@@ -37,11 +37,11 @@ SubfinderGUI is a **shell, not a reimplementation**. Every lookup is performed b
 ## Requirements
 
 | | |
-|---|---|
-| OS | Windows 10 / 11. The code is cross-platform, but only Windows is tested. |
-| Runtime | [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0) — or use the self-contained build |
-| Engine | [subfinder](https://github.com/projectdiscovery/subfinder/releases) v2.x — developed and tested against **v2.17.0** |
-| Optional | [httpx](https://github.com/projectdiscovery/httpx) and [nuclei](https://github.com/projectdiscovery/nuclei) for the pipeline page |
+|:--|:--|
+| **OS** | Windows 10 / 11. The code is cross-platform, but only Windows is tested. |
+| **Runtime** | [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0) — or use the self-contained build |
+| **Engine** | [subfinder](https://github.com/projectdiscovery/subfinder/releases) v2.x — developed and tested against **v2.17.0** |
+| **Optional** | [httpx](https://github.com/projectdiscovery/httpx) and [nuclei](https://github.com/projectdiscovery/nuclei) for the pipeline page |
 
 SubfinderGUI does **not** download or bundle the engine. Point it at your own binary in **Settings → Engine paths**.
 
