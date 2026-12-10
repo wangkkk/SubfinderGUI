@@ -48,7 +48,7 @@ SubfinderGUI does **not** download or bundle the engine. Point it at your own bi
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-name>/SubfinderGUI.git
+git clone https://github.com/wangkkk/SubfinderGUI.git
 cd SubfinderGUI
 dotnet build
 dotnet run --project src/SubfinderGUI

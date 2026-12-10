@@ -48,7 +48,7 @@ SubfinderGUI 是**外壳，不是重写**。所有查询都由你指定的 `subf
 ## 快速开始
 
 ```bash
-git clone https://github.com/<your-name>/SubfinderGUI.git
+git clone https://github.com/wangkkk/SubfinderGUI.git
 cd SubfinderGUI
 dotnet build
 dotnet run --project src/SubfinderGUI
