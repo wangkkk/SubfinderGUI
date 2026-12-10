@@ -68,7 +68,7 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          $version = "${{ github.event.inputs.release_tag || github.ref_name }}"
+          $version = "${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.0' }}"
           $archive = "SubfinderGUI-$version-${{ matrix.rid }}.zip"
           Compress-Archive -Path publish/* -DestinationPath $archive -Force
       - uses: actions/upload-artifact@v4
@@ -81,7 +81,7 @@ jobs:
   release:
     name: Create GitHub Release
     needs: publish
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish v1.0.0')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -94,9 +94,9 @@ jobs:
       - name: Create release and upload packages
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          tag_name: ${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.0' }}
           target_commitish: main
-          name: SubfinderGUI ${{ github.event.inputs.release_tag || github.ref_name }}
+          name: SubfinderGUI ${{ github.event.inputs.release_tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.0' }}
           generate_release_notes: true
           make_latest: true
           files: release-assets/*.zip
