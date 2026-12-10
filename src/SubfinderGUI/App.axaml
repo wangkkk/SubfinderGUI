@@ -1,0 +1,57 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SubfinderGUI.ViewModels"
+             xmlns:views="using:SubfinderGUI.Views"
+             xmlns:pages="using:SubfinderGUI.Views.Pages"
+             x:Class="SubfinderGUI.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.Resources>
+    <ResourceDictionary>
+
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://SubfinderGUI/Styles/Theme.axaml" />
+        <ResourceInclude Source="avares://SubfinderGUI/Styles/Icons.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <views:EqualsConverter x:Key="Equals" />
+      <views:InverseBoolConverter x:Key="InverseBool" />
+      <views:SeverityBrushConverter x:Key="SeverityBrush" />
+      <views:ProviderStatusBrushConverter x:Key="ProviderStatusBrush" />
+      <views:ResourceKeyConverter x:Key="ResourceKey" />
+
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:ScanViewModel">
+      <pages:ScanPage />
+    </DataTemplate>
+
+    <DataTemplate DataType="vm:AnalysisViewModel">
+      <pages:AnalysisPage />
+    </DataTemplate>
+
+    <DataTemplate DataType="vm:PipelineViewModel">
+      <pages:PipelinePage />
+    </DataTemplate>
+
+    <DataTemplate DataType="vm:HistoryViewModel">
+      <pages:HistoryPage />
+    </DataTemplate>
+
+    <DataTemplate DataType="vm:ProvidersViewModel">
+      <pages:ProvidersPage />
+    </DataTemplate>
+
+    <DataTemplate DataType="vm:SettingsViewModel">
+      <pages:SettingsPage />
+    </DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://SubfinderGUI/Styles/Controls.axaml" />
+  </Application.Styles>
+
+</Application>

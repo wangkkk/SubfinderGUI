@@ -1,0 +1,166 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SubfinderGUI.ViewModels"
+             xmlns:models="using:SubfinderGUI.Models"
+             x:Class="SubfinderGUI.Views.Pages.PipelinePage"
+             x:DataType="vm:PipelineViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,*" RowSpacing="14" Margin="26,22,26,22">
+
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel Spacing="3">
+        <TextBlock Text="{DynamicResource L.Pipe.Title}" Classes="h1" />
+        <TextBlock Text="{DynamicResource L.Pipe.Subtitle}" Classes="caption" />
+      </StackPanel>
+
+      <Border Grid.Column="1" Classes="chip" VerticalAlignment="Center"
+              Background="{DynamicResource WarningSoftBrush}" BorderBrush="Transparent"
+              IsVisible="{Binding HasWarning}">
+        <TextBlock Text="{Binding Warning}" FontSize="11.5" Foreground="{DynamicResource WarningBrush}" />
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="1" Classes="card" Padding="16,13">
+      <Grid RowDefinitions="Auto,Auto" RowSpacing="12">
+
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Border Classes="segmentGroup">
+              <StackPanel Orientation="Horizontal" Spacing="2">
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Pipe.Probe}"
+                              Command="{Binding SelectToolCommand}" CommandParameter="Httpx"
+                              IsChecked="{Binding SelectedTool, Converter={StaticResource Equals}, ConverterParameter=Httpx, Mode=OneWay}" />
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Pipe.Scan}"
+                              Command="{Binding SelectToolCommand}" CommandParameter="Nuclei"
+                              IsChecked="{Binding SelectedTool, Converter={StaticResource Equals}, ConverterParameter=Nuclei, Mode=OneWay}" />
+              </StackPanel>
+            </Border>
+
+            <TextBlock Text="{DynamicResource L.Pipe.Source}" Classes="caption" VerticalAlignment="Center" />
+
+            <Border Classes="segmentGroup">
+              <StackPanel Orientation="Horizontal" Spacing="2">
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Pipe.Source.All}"
+                              Command="{Binding SelectScopeCommand}" CommandParameter="All"
+                              IsChecked="{Binding ScopeKey, Converter={StaticResource Equals}, ConverterParameter=All, Mode=OneWay}" />
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Pipe.Source.Selected}"
+                              Command="{Binding SelectScopeCommand}" CommandParameter="Selected"
+                              IsChecked="{Binding ScopeKey, Converter={StaticResource Equals}, ConverterParameter=Selected, Mode=OneWay}" />
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Pipe.Source.Alive}"
+                              Command="{Binding SelectScopeCommand}" CommandParameter="Alive"
+                              IsChecked="{Binding ScopeKey, Converter={StaticResource Equals}, ConverterParameter=Alive, Mode=OneWay}" />
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Pipe.Source.New}"
+                              Command="{Binding SelectScopeCommand}" CommandParameter="New"
+                              IsChecked="{Binding ScopeKey, Converter={StaticResource Equals}, ConverterParameter=New, Mode=OneWay}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+            <Button Classes="primary" Height="32" Padding="16,6" Command="{Binding RunCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="7">
+                <Path Data="{DynamicResource Icon.Play}" Fill="#FFFFFF" Width="8" Height="8" Stretch="Uniform" />
+                <TextBlock Text="{DynamicResource L.Pipe.Run}" />
+              </StackPanel>
+            </Button>
+            <Button Height="32" Command="{Binding StopCommand}"
+                    Content="{DynamicResource L.Pipe.Stop}" />
+          </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,Auto" ColumnSpacing="10">
+          <StackPanel Spacing="4">
+            <TextBlock Text="{DynamicResource L.Pipe.Threads}" Classes="caption" />
+            <NumericUpDown Value="{Binding Threads}" Minimum="1" Maximum="500"
+                           Increment="10" FormatString="0" ShowButtonSpinner="False" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="1" Spacing="4">
+            <TextBlock Text="{DynamicResource L.Pipe.RateLimit}" Classes="caption" />
+            <NumericUpDown Value="{Binding RateLimit}" Minimum="0" Maximum="10000"
+                           Increment="10" FormatString="0" ShowButtonSpinner="False" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="2" Spacing="4" IsEnabled="{Binding IsNuclei}">
+            <TextBlock Text="{DynamicResource L.Pipe.Severity}" Classes="caption" />
+            <TextBox Text="{Binding Severity}" MinHeight="30" Padding="9,5" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="3" Spacing="4" IsEnabled="{Binding IsNuclei}">
+            <TextBlock Text="{DynamicResource L.Pipe.Tags}" Classes="caption" />
+            <TextBox Text="{Binding Tags}" MinHeight="30" Padding="9,5" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="4" Spacing="4" Width="240">
+            <TextBlock Text="{DynamicResource L.Scan.Command}" Classes="caption" />
+            <TextBlock Text="{Binding CommandPreview}" Classes="mono" FontSize="10.5"
+                       Foreground="{DynamicResource TextTertiaryBrush}" TextTrimming="CharacterEllipsis"
+                       VerticalAlignment="Center" Height="30" />
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="2" Classes="card" Padding="0" ClipToBounds="True">
+      <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="16,12,16,10">
+          <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+            <TextBlock Text="{DynamicResource L.Pipe.Output}" Classes="h2" />
+            <TextBlock Text="{Binding StatusText}" Classes="caption" VerticalAlignment="Center" />
+          </StackPanel>
+
+          <Button Grid.Column="1" Padding="11,4" Content="{DynamicResource L.Pipe.Merge}"
+                  Command="{Binding MergeCommand}" />
+        </Grid>
+
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceAltBrush}" Padding="16,0">
+          <Grid ColumnDefinitions="*,86,*,86" Height="28">
+            <TextBlock Text="{DynamicResource L.Scan.ColHost}" Classes="caption" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{DynamicResource L.Scan.ColStatus}" Classes="caption" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Text="{DynamicResource L.Pipe.Detail}" Classes="caption" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="3" Text="{DynamicResource L.Pipe.Severity}" Classes="caption"
+                       VerticalAlignment="Center" IsVisible="{Binding IsNuclei}" />
+          </Grid>
+        </Border>
+
+        <Panel Grid.Row="2">
+          <ListBox ItemsSource="{Binding Hits}" Background="Transparent" BorderThickness="0" Padding="0,2">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="models:PipelineHit">
+                <Grid ColumnDefinitions="*,86,*,86" Height="30" Margin="16,0">
+                  <TextBlock Text="{Binding Host}" Classes="mono" VerticalAlignment="Center"
+                             TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="1" Text="{Binding StatusDisplay}" Classes="mono" FontSize="11"
+                             Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+
+                  <TextBlock Grid.Column="2" Text="{Binding TitleDisplay}" Classes="caption"
+                             VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0" />
+
+                  <Border Grid.Column="3" Classes="badge" HorizontalAlignment="Left" VerticalAlignment="Center"
+                          Background="{DynamicResource SurfaceAltBrush}">
+                    <TextBlock Text="{Binding Severity}" FontSize="10.5"
+                               Foreground="{Binding Severity, Converter={StaticResource SeverityBrush}}" />
+                  </Border>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+
+          <TextBlock Text="{DynamicResource L.Pipe.Empty}" Classes="muted"
+                     IsVisible="{Binding !HasHits}"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Panel>
+
+        <Border Grid.Row="3" BorderBrush="{DynamicResource BorderBrushSoft}" BorderThickness="0,1,0,0"
+                Padding="16,8" MaxHeight="132">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <SelectableTextBlock Text="{Binding LogText}" Classes="mono" FontSize="11"
+                                 Foreground="{DynamicResource TextTertiaryBrush}" />
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Border>
+
+  </Grid>
+</UserControl>

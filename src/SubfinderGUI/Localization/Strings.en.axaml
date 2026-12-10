@@ -1,0 +1,195 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Application -->
+  <x:String x:Key="L.App.Name">SubfinderGUI</x:String>
+  <x:String x:Key="L.App.Tagline">Passive subdomain enumeration workbench</x:String>
+  <x:String x:Key="L.App.Version">Version</x:String>
+
+  <!-- Navigation -->
+  <x:String x:Key="L.Nav.Scan">Scan</x:String>
+  <x:String x:Key="L.Nav.Analysis">Analysis</x:String>
+  <x:String x:Key="L.Nav.Pipeline">Pipeline</x:String>
+  <x:String x:Key="L.Nav.History">History</x:String>
+  <x:String x:Key="L.Nav.Providers">Sources</x:String>
+  <x:String x:Key="L.Nav.Settings">Settings</x:String>
+
+  <!-- Scan -->
+  <x:String x:Key="L.Scan.Title">Scan</x:String>
+  <x:String x:Key="L.Scan.Subtitle">Configure targets and options, results stream in live</x:String>
+  <x:String x:Key="L.Scan.Targets">Targets</x:String>
+  <x:String x:Key="L.Scan.TargetsHint">One domain per line, commas or spaces also work</x:String>
+  <x:String x:Key="L.Scan.Import">Import file</x:String>
+  <x:String x:Key="L.Scan.Clear">Clear</x:String>
+  <x:String x:Key="L.Scan.TargetCount">{0} targets</x:String>
+  <x:String x:Key="L.Scan.InvalidCount">{0} invalid</x:String>
+  <x:String x:Key="L.Scan.Options">Options</x:String>
+  <x:String x:Key="L.Scan.Preset">Preset</x:String>
+  <x:String x:Key="L.Scan.Preset.Fast">Fast</x:String>
+  <x:String x:Key="L.Scan.Preset.Deep">Deep</x:String>
+  <x:String x:Key="L.Scan.Preset.Free">Free only</x:String>
+  <x:String x:Key="L.Scan.Preset.Custom">Custom</x:String>
+  <x:String x:Key="L.Scan.SourceMode">Source mode</x:String>
+  <x:String x:Key="L.Scan.SourceMode.All">All</x:String>
+  <x:String x:Key="L.Scan.SourceMode.Include">Include</x:String>
+  <x:String x:Key="L.Scan.SourceMode.Exclude">Exclude</x:String>
+  <x:String x:Key="L.Scan.Sources">Source list</x:String>
+  <x:String x:Key="L.Scan.SourcesHint">Comma separated, e.g. crtsh,github</x:String>
+  <x:String x:Key="L.Scan.Recursive">Recursive sources</x:String>
+  <x:String x:Key="L.Scan.ActiveOnly">Alive only</x:String>
+  <x:String x:Key="L.Scan.IncludeIp">Resolve IP</x:String>
+  <x:String x:Key="L.Scan.RateLimit">Rate limit / s</x:String>
+  <x:String x:Key="L.Scan.Threads">Threads</x:String>
+  <x:String x:Key="L.Scan.Timeout">Timeout / s</x:String>
+  <x:String x:Key="L.Scan.MaxTime">Max time / m</x:String>
+  <x:String x:Key="L.Scan.MaxResults">Max per source</x:String>
+  <x:String x:Key="L.Scan.Proxy">Proxy</x:String>
+  <x:String x:Key="L.Scan.Resolvers">Resolvers</x:String>
+  <x:String x:Key="L.Scan.Match">Match</x:String>
+  <x:String x:Key="L.Scan.Filter">Filter</x:String>
+  <x:String x:Key="L.Scan.Start">Start scan</x:String>
+  <x:String x:Key="L.Scan.Stop">Stop</x:String>
+  <x:String x:Key="L.Scan.Results">Results</x:String>
+  <x:String x:Key="L.Scan.Search">Search host, source or IP</x:String>
+  <x:String x:Key="L.Scan.Export">Export</x:String>
+  <x:String x:Key="L.Scan.ExportTxt">Plain text .txt</x:String>
+  <x:String x:Key="L.Scan.ExportCsv">Spreadsheet .csv</x:String>
+  <x:String x:Key="L.Scan.ExportJson">Structured .jsonl</x:String>
+  <x:String x:Key="L.Scan.CopyAll">Copy all</x:String>
+  <x:String x:Key="L.Scan.Empty">No results yet. Set a target and start scanning</x:String>
+  <x:String x:Key="L.Scan.Log">Runtime log</x:String>
+  <x:String x:Key="L.Scan.Command">Equivalent command</x:String>
+  <x:String x:Key="L.Scan.CopyCommand">Copy command</x:String>
+  <x:String x:Key="L.Scan.EngineMissing">subfinder not found. Set the executable path in Settings</x:String>
+  <x:String x:Key="L.Scan.ColHost">Host</x:String>
+  <x:String x:Key="L.Scan.ColSource">Source</x:String>
+  <x:String x:Key="L.Scan.ColIp">IP</x:String>
+  <x:String x:Key="L.Scan.ColStatus">Status</x:String>
+  <x:String x:Key="L.Scan.ColTime">Seen</x:String>
+  <x:String x:Key="L.Scan.Advanced">Advanced</x:String>
+  <x:String x:Key="L.Scan.ShowLog">Log</x:String>
+  <x:String x:Key="L.Scan.New">New</x:String>
+
+  <!-- Status -->
+  <x:String x:Key="L.Status.Ready">Ready</x:String>
+  <x:String x:Key="L.Status.Running">Scanning</x:String>
+  <x:String x:Key="L.Status.Done">Finished</x:String>
+  <x:String x:Key="L.Status.Stopped">Stopped</x:String>
+  <x:String x:Key="L.Status.Error">Failed</x:String>
+  <x:String x:Key="L.Status.Loading">Loading</x:String>
+
+  <!-- Analysis -->
+  <x:String x:Key="L.Analysis.Title">Structured analysis</x:String>
+  <x:String x:Key="L.Analysis.Subtitle">Aggregate by source, depth and prefix; query and filter</x:String>
+  <x:String x:Key="L.Analysis.Total">Subdomains</x:String>
+  <x:String x:Key="L.Analysis.Sources">Sources</x:String>
+  <x:String x:Key="L.Analysis.Resolved">Resolved IP</x:String>
+  <x:String x:Key="L.Analysis.Alive">Alive hosts</x:String>
+  <x:String x:Key="L.Analysis.SourceDist">Source distribution</x:String>
+  <x:String x:Key="L.Analysis.Prefix">Prefix clusters</x:String>
+  <x:String x:Key="L.Analysis.Depth">Depth distribution</x:String>
+  <x:String x:Key="L.Analysis.Query">Query</x:String>
+  <x:String x:Key="L.Analysis.QueryHint">Substring match, space-separated</x:String>
+  <x:String x:Key="L.Analysis.Rule">Quick filters</x:String>
+  <x:String x:Key="L.Analysis.Rule.All">All</x:String>
+  <x:String x:Key="L.Analysis.Rule.Sensitive">Sensitive prefixes</x:String>
+  <x:String x:Key="L.Analysis.Rule.Deep">Deep subdomains</x:String>
+  <x:String x:Key="L.Analysis.Rule.Resolved">Has IP</x:String>
+  <x:String x:Key="L.Analysis.Rule.Alive">Alive</x:String>
+  <x:String x:Key="L.Analysis.Empty">No results to analyse yet</x:String>
+  <x:String x:Key="L.Analysis.Matched">{0} of {1} matched</x:String>
+
+  <!-- Pipeline -->
+  <x:String x:Key="L.Pipe.Title">Tool pipeline</x:String>
+  <x:String x:Key="L.Pipe.Subtitle">Feed results into httpx for liveness or nuclei for vulnerabilities</x:String>
+  <x:String x:Key="L.Pipe.Source">Input</x:String>
+  <x:String x:Key="L.Pipe.Source.All">All results</x:String>
+  <x:String x:Key="L.Pipe.Source.Selected">Selected</x:String>
+  <x:String x:Key="L.Pipe.Source.Alive">Alive only</x:String>
+  <x:String x:Key="L.Pipe.Source.New">New only</x:String>
+  <x:String x:Key="L.Pipe.Run">Run</x:String>
+  <x:String x:Key="L.Pipe.Stop">Stop</x:String>
+  <x:String x:Key="L.Pipe.ToolMissing">{0} path not configured</x:String>
+  <x:String x:Key="L.Pipe.Output">Output</x:String>
+  <x:String x:Key="L.Pipe.Merge">Merge into results</x:String>
+  <x:String x:Key="L.Pipe.Merged">Merged {0} rows</x:String>
+  <x:String x:Key="L.Pipe.NoTarget">No targets to dispatch</x:String>
+  <x:String x:Key="L.Pipe.Threads">Threads</x:String>
+  <x:String x:Key="L.Pipe.RateLimit">Rate limit / s</x:String>
+  <x:String x:Key="L.Pipe.Severity">Severity</x:String>
+  <x:String x:Key="L.Pipe.Tags">Template tags</x:String>
+  <x:String x:Key="L.Pipe.Probe">Liveness probe</x:String>
+  <x:String x:Key="L.Pipe.Scan">Vulnerability scan</x:String>
+  <x:String x:Key="L.Pipe.Empty">No output yet</x:String>
+  <x:String x:Key="L.Pipe.Detail">Detail</x:String>
+  <x:String x:Key="L.Pipe.Summary">{0} hits</x:String>
+
+  <!-- History -->
+  <x:String x:Key="L.History.Title">History</x:String>
+  <x:String x:Key="L.History.Subtitle">Review, compare and rerun past scans</x:String>
+  <x:String x:Key="L.History.Empty">No history yet</x:String>
+  <x:String x:Key="L.History.Delete">Delete</x:String>
+  <x:String x:Key="L.History.Rerun">Rerun</x:String>
+  <x:String x:Key="L.History.Diff">Compare</x:String>
+  <x:String x:Key="L.History.Added">Added</x:String>
+  <x:String x:Key="L.History.Removed">Removed</x:String>
+  <x:String x:Key="L.History.Duration">Duration</x:String>
+  <x:String x:Key="L.History.Targets">Targets</x:String>
+  <x:String x:Key="L.History.Detail">Session detail</x:String>
+  <x:String x:Key="L.History.Load">Load results</x:String>
+  <x:String x:Key="L.History.Clear">Clear history</x:String>
+
+  <!-- Providers -->
+  <x:String x:Key="L.Provider.Title">Sources and keys</x:String>
+  <x:String x:Key="L.Provider.Subtitle">Manage API keys in provider-config.yaml</x:String>
+  <x:String x:Key="L.Provider.Check">Check keys</x:String>
+  <x:String x:Key="L.Provider.AddKey">Add key</x:String>
+  <x:String x:Key="L.Provider.Save">Save config</x:String>
+  <x:String x:Key="L.Provider.Valid">Configured</x:String>
+  <x:String x:Key="L.Provider.Invalid">Not configured</x:String>
+  <x:String x:Key="L.Provider.Unknown">Unchecked</x:String>
+  <x:String x:Key="L.Provider.NoKey">Keyless</x:String>
+  <x:String x:Key="L.Provider.Path">Config file</x:String>
+  <x:String x:Key="L.Provider.Keys">Keys</x:String>
+  <x:String x:Key="L.Provider.Saved">Config saved</x:String>
+  <x:String x:Key="L.Provider.NeedEngine">Set the subfinder path first</x:String>
+  <x:String x:Key="L.Provider.Checking">Checking</x:String>
+  <x:String x:Key="L.Provider.RemoveKey">Remove</x:String>
+  <x:String x:Key="L.Provider.KeyPlaceholder">Paste API key</x:String>
+
+  <!-- Settings -->
+  <x:String x:Key="L.Settings.Title">Settings</x:String>
+  <x:String x:Key="L.Settings.Subtitle">Engine paths, appearance and storage</x:String>
+  <x:String x:Key="L.Settings.Engine">Engine paths</x:String>
+  <x:String x:Key="L.Settings.Subfinder">subfinder</x:String>
+  <x:String x:Key="L.Settings.Httpx">httpx</x:String>
+  <x:String x:Key="L.Settings.Nuclei">nuclei</x:String>
+  <x:String x:Key="L.Settings.Browse">Browse</x:String>
+  <x:String x:Key="L.Settings.Verify">Verify</x:String>
+  <x:String x:Key="L.Settings.Theme">Theme</x:String>
+  <x:String x:Key="L.Settings.Theme.Dark">Dark</x:String>
+  <x:String x:Key="L.Settings.Theme.Light">Light</x:String>
+  <x:String x:Key="L.Settings.Theme.System">System</x:String>
+  <x:String x:Key="L.Settings.Language">Language</x:String>
+  <x:String x:Key="L.Settings.Notify">Notify</x:String>
+  <x:String x:Key="L.Settings.NotifyHint">Flash the taskbar when a scan finishes</x:String>
+  <x:String x:Key="L.Settings.Appearance">Appearance</x:String>
+  <x:String x:Key="L.Settings.Data">Data folder</x:String>
+  <x:String x:Key="L.Settings.Open">Open folder</x:String>
+  <x:String x:Key="L.Settings.Saved">Saved</x:String>
+  <x:String x:Key="L.Settings.Verified">Verified · {0}</x:String>
+  <x:String x:Key="L.Settings.VerifyFailed">Cannot execute this file</x:String>
+  <x:String x:Key="L.Settings.About">About</x:String>
+  <x:String x:Key="L.Settings.AboutText">SubfinderGUI is a desktop shell for subfinder; all discovery is performed by subfinder itself. Use it only against targets you are authorised to test.</x:String>
+
+  <!-- Common -->
+  <x:String x:Key="L.Common.Cancel">Cancel</x:String>
+  <x:String x:Key="L.Common.Close">Close</x:String>
+  <x:String x:Key="L.Common.Copy">Copy</x:String>
+  <x:String x:Key="L.Common.Copied">Copied</x:String>
+  <x:String x:Key="L.Common.Items">{0} rows</x:String>
+  <x:String x:Key="L.Common.Confirm">Confirm</x:String>
+  <x:String x:Key="L.Common.Elapsed">{0} elapsed</x:String>
+  <x:String x:Key="L.Common.None">None</x:String>
+
+</ResourceDictionary>

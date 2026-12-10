@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SubfinderGUI/SubfinderGUI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SubfinderGUI.Tests/SubfinderGUI.Tests.csproj" />
+  </Folder>
+</Solution>

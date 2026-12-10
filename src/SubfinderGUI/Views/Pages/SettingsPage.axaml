@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SubfinderGUI.ViewModels"
+             x:Class="SubfinderGUI.Views.Pages.SettingsPage"
+             x:DataType="vm:SettingsViewModel">
+
+  <Grid RowDefinitions="Auto,*" RowSpacing="14" Margin="26,22,26,22">
+
+    <StackPanel Grid.Row="0" Spacing="3">
+      <TextBlock Text="{DynamicResource L.Settings.Title}" Classes="h1" />
+      <TextBlock Text="{DynamicResource L.Settings.Subtitle}" Classes="caption" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="14">
+
+        <Border Classes="card" Padding="18,16">
+          <StackPanel Spacing="12">
+            <TextBlock Text="{DynamicResource L.Settings.Engine}" Classes="h2" />
+
+            <Grid ColumnDefinitions="86,*,Auto,Auto,236" ColumnSpacing="8">
+              <TextBlock Text="{DynamicResource L.Settings.Subfinder}" Classes="caption" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding EnginePath}" MinHeight="30" Padding="9,5"
+                       FontFamily="{DynamicResource MonoFontFamily}" FontSize="11.5" />
+              <Button Grid.Column="2" Padding="10,4" Content="{DynamicResource L.Settings.Browse}"
+                      Command="{Binding BrowseEngineCommand}" />
+              <Button Grid.Column="3" Padding="10,4" Content="{DynamicResource L.Settings.Verify}"
+                      Command="{Binding VerifyEngineCommand}" />
+              <TextBlock Grid.Column="4" Text="{Binding EngineStatus}" Classes="caption"
+                         VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0,0,0"
+                         Foreground="{DynamicResource TextTertiaryBrush}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="86,*,Auto,Auto,236" ColumnSpacing="8">
+              <TextBlock Text="{DynamicResource L.Settings.Httpx}" Classes="caption" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding HttpxPath}" MinHeight="30" Padding="9,5"
+                       FontFamily="{DynamicResource MonoFontFamily}" FontSize="11.5" />
+              <Button Grid.Column="2" Padding="10,4" Content="{DynamicResource L.Settings.Browse}"
+                      Command="{Binding BrowseHttpxCommand}" />
+              <Button Grid.Column="3" Padding="10,4" Content="{DynamicResource L.Settings.Verify}"
+                      Command="{Binding VerifyHttpxCommand}" />
+              <TextBlock Grid.Column="4" Text="{Binding HttpxStatus}" Classes="caption"
+                         VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0,0,0"
+                         Foreground="{DynamicResource TextTertiaryBrush}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="86,*,Auto,Auto,236" ColumnSpacing="8">
+              <TextBlock Text="{DynamicResource L.Settings.Nuclei}" Classes="caption" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding NucleiPath}" MinHeight="30" Padding="9,5"
+                       FontFamily="{DynamicResource MonoFontFamily}" FontSize="11.5" />
+              <Button Grid.Column="2" Padding="10,4" Content="{DynamicResource L.Settings.Browse}"
+                      Command="{Binding BrowseNucleiCommand}" />
+              <Button Grid.Column="3" Padding="10,4" Content="{DynamicResource L.Settings.Verify}"
+                      Command="{Binding VerifyNucleiCommand}" />
+              <TextBlock Grid.Column="4" Text="{Binding NucleiStatus}" Classes="caption"
+                         VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0,0,0"
+                         Foreground="{DynamicResource TextTertiaryBrush}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="86,*" ColumnSpacing="8">
+              <TextBlock Text="{DynamicResource L.Provider.Path}" Classes="caption" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding ProviderConfigPath}" MinHeight="30" Padding="9,5"
+                       FontFamily="{DynamicResource MonoFontFamily}" FontSize="11.5" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" Padding="18,16">
+          <StackPanel Spacing="14">
+            <TextBlock Text="{DynamicResource L.Settings.Appearance}" Classes="h2" />
+
+            <Grid ColumnDefinitions="86,Auto,*" ColumnSpacing="10">
+              <TextBlock Text="{DynamicResource L.Settings.Theme}" Classes="caption" VerticalAlignment="Center" />
+              <Border Grid.Column="1" Classes="segmentGroup">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                  <ToggleButton Classes="segment" Content="{DynamicResource L.Settings.Theme.Dark}"
+                                Command="{Binding SelectThemeCommand}" CommandParameter="Dark"
+                                IsChecked="{Binding Theme, Converter={StaticResource Equals}, ConverterParameter=Dark, Mode=OneWay}" />
+                  <ToggleButton Classes="segment" Content="{DynamicResource L.Settings.Theme.Light}"
+                                Command="{Binding SelectThemeCommand}" CommandParameter="Light"
+                                IsChecked="{Binding Theme, Converter={StaticResource Equals}, ConverterParameter=Light, Mode=OneWay}" />
+                  <ToggleButton Classes="segment" Content="{DynamicResource L.Settings.Theme.System}"
+                                Command="{Binding SelectThemeCommand}" CommandParameter="System"
+                                IsChecked="{Binding Theme, Converter={StaticResource Equals}, ConverterParameter=System, Mode=OneWay}" />
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="86,Auto,*" ColumnSpacing="10">
+              <TextBlock Text="{DynamicResource L.Settings.Language}" Classes="caption" VerticalAlignment="Center" />
+              <Border Grid.Column="1" Classes="segmentGroup">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                  <ToggleButton Classes="segment" Content="简体中文"
+                                Command="{Binding SelectLanguageCommand}" CommandParameter="zh-CN"
+                                IsChecked="{Binding Language, Converter={StaticResource Equals}, ConverterParameter=zh-CN, Mode=OneWay}" />
+                  <ToggleButton Classes="segment" Content="English"
+                                Command="{Binding SelectLanguageCommand}" CommandParameter="en"
+                                IsChecked="{Binding Language, Converter={StaticResource Equals}, ConverterParameter=en, Mode=OneWay}" />
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="86,*" ColumnSpacing="10">
+              <TextBlock Text="{DynamicResource L.Settings.Notify}" Classes="caption" VerticalAlignment="Center" />
+              <CheckBox Grid.Column="1" Content="{DynamicResource L.Settings.NotifyHint}"
+                        IsChecked="{Binding NotifyOnFinish}" VerticalAlignment="Center" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" Padding="18,16">
+          <StackPanel Spacing="12">
+            <TextBlock Text="{DynamicResource L.Settings.About}" Classes="h2" />
+            <TextBlock Text="{DynamicResource L.Settings.AboutText}" Classes="muted"
+                       TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
+
+            <Grid ColumnDefinitions="86,*,Auto" ColumnSpacing="8">
+              <TextBlock Text="{DynamicResource L.Settings.Data}" Classes="caption" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{Binding DataFolder}" Classes="mono" FontSize="11"
+                         VerticalAlignment="Center" Foreground="{DynamicResource TextTertiaryBrush}"
+                         TextTrimming="CharacterEllipsis" />
+              <Button Grid.Column="2" Padding="10,4" Content="{DynamicResource L.Settings.Open}"
+                      Command="{Binding OpenDataFolderCommand}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

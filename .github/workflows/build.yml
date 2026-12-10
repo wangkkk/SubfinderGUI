@@ -1,0 +1,41 @@
+name: build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build -c Release --no-restore
+
+      # 集成测试在找不到 subfinder 时会自动跳过，因此 CI 无需安装引擎。
+      - name: Test
+        run: dotnet test -c Release --no-build --verbosity normal
+
+      - name: Publish
+        run: >
+          dotnet publish src/SubfinderGUI/SubfinderGUI.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SubfinderGUI-win-x64
+          path: publish/SubfinderGUI.exe

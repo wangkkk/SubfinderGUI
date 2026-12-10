@@ -1,0 +1,29 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+# Test / coverage
+TestResults/
+*.coverage
+coverage*.xml
+
+# Local packaging
+*.zip
+*.7z
+*.nupkg
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store

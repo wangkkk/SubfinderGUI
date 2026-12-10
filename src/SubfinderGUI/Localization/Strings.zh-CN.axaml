@@ -1,0 +1,195 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- 应用 -->
+  <x:String x:Key="L.App.Name">SubfinderGUI</x:String>
+  <x:String x:Key="L.App.Tagline">被动子域名枚举工作台</x:String>
+  <x:String x:Key="L.App.Version">版本</x:String>
+
+  <!-- 导航 -->
+  <x:String x:Key="L.Nav.Scan">扫描</x:String>
+  <x:String x:Key="L.Nav.Analysis">分析</x:String>
+  <x:String x:Key="L.Nav.Pipeline">联动</x:String>
+  <x:String x:Key="L.Nav.History">历史</x:String>
+  <x:String x:Key="L.Nav.Providers">数据源</x:String>
+  <x:String x:Key="L.Nav.Settings">设置</x:String>
+
+  <!-- 扫描页 -->
+  <x:String x:Key="L.Scan.Title">扫描</x:String>
+  <x:String x:Key="L.Scan.Subtitle">配置目标与参数，结果实时流入表格</x:String>
+  <x:String x:Key="L.Scan.Targets">目标域名</x:String>
+  <x:String x:Key="L.Scan.TargetsHint">每行一个域名，也可用逗号或空格分隔</x:String>
+  <x:String x:Key="L.Scan.Import">导入文件</x:String>
+  <x:String x:Key="L.Scan.Clear">清空</x:String>
+  <x:String x:Key="L.Scan.TargetCount">{0} 个目标</x:String>
+  <x:String x:Key="L.Scan.InvalidCount">{0} 个无效</x:String>
+  <x:String x:Key="L.Scan.Options">扫描参数</x:String>
+  <x:String x:Key="L.Scan.Preset">预设</x:String>
+  <x:String x:Key="L.Scan.Preset.Fast">快速</x:String>
+  <x:String x:Key="L.Scan.Preset.Deep">深度</x:String>
+  <x:String x:Key="L.Scan.Preset.Free">免密钥</x:String>
+  <x:String x:Key="L.Scan.Preset.Custom">自定义</x:String>
+  <x:String x:Key="L.Scan.SourceMode">数据源模式</x:String>
+  <x:String x:Key="L.Scan.SourceMode.All">全部</x:String>
+  <x:String x:Key="L.Scan.SourceMode.Include">指定</x:String>
+  <x:String x:Key="L.Scan.SourceMode.Exclude">排除</x:String>
+  <x:String x:Key="L.Scan.Sources">源列表</x:String>
+  <x:String x:Key="L.Scan.SourcesHint">逗号分隔，如 crtsh,github</x:String>
+  <x:String x:Key="L.Scan.Recursive">仅递归源</x:String>
+  <x:String x:Key="L.Scan.ActiveOnly">仅存活</x:String>
+  <x:String x:Key="L.Scan.IncludeIp">解析 IP</x:String>
+  <x:String x:Key="L.Scan.RateLimit">限速 / 秒</x:String>
+  <x:String x:Key="L.Scan.Threads">并发数</x:String>
+  <x:String x:Key="L.Scan.Timeout">超时 / 秒</x:String>
+  <x:String x:Key="L.Scan.MaxTime">最长 / 分</x:String>
+  <x:String x:Key="L.Scan.MaxResults">每源上限</x:String>
+  <x:String x:Key="L.Scan.Proxy">代理</x:String>
+  <x:String x:Key="L.Scan.Resolvers">自定义 DNS</x:String>
+  <x:String x:Key="L.Scan.Match">保留规则</x:String>
+  <x:String x:Key="L.Scan.Filter">排除规则</x:String>
+  <x:String x:Key="L.Scan.Start">开始扫描</x:String>
+  <x:String x:Key="L.Scan.Stop">停止</x:String>
+  <x:String x:Key="L.Scan.Results">结果</x:String>
+  <x:String x:Key="L.Scan.Search">搜索域名、来源或 IP</x:String>
+  <x:String x:Key="L.Scan.Export">导出</x:String>
+  <x:String x:Key="L.Scan.ExportTxt">纯文本 .txt</x:String>
+  <x:String x:Key="L.Scan.ExportCsv">表格 .csv</x:String>
+  <x:String x:Key="L.Scan.ExportJson">结构化 .jsonl</x:String>
+  <x:String x:Key="L.Scan.CopyAll">复制全部</x:String>
+  <x:String x:Key="L.Scan.Empty">还没有结果，填写目标后开始扫描</x:String>
+  <x:String x:Key="L.Scan.Log">运行日志</x:String>
+  <x:String x:Key="L.Scan.Command">等价命令</x:String>
+  <x:String x:Key="L.Scan.CopyCommand">复制命令</x:String>
+  <x:String x:Key="L.Scan.EngineMissing">未找到 subfinder，请先在设置中指定可执行文件路径</x:String>
+  <x:String x:Key="L.Scan.ColHost">子域名</x:String>
+  <x:String x:Key="L.Scan.ColSource">来源</x:String>
+  <x:String x:Key="L.Scan.ColIp">IP</x:String>
+  <x:String x:Key="L.Scan.ColStatus">状态</x:String>
+  <x:String x:Key="L.Scan.ColTime">发现时间</x:String>
+  <x:String x:Key="L.Scan.Advanced">高级参数</x:String>
+  <x:String x:Key="L.Scan.ShowLog">日志</x:String>
+  <x:String x:Key="L.Scan.New">新增</x:String>
+
+  <!-- 状态 -->
+  <x:String x:Key="L.Status.Ready">就绪</x:String>
+  <x:String x:Key="L.Status.Running">扫描中</x:String>
+  <x:String x:Key="L.Status.Done">已完成</x:String>
+  <x:String x:Key="L.Status.Stopped">已停止</x:String>
+  <x:String x:Key="L.Status.Error">异常结束</x:String>
+  <x:String x:Key="L.Status.Loading">加载中</x:String>
+
+  <!-- 分析页 -->
+  <x:String x:Key="L.Analysis.Title">结构化分析</x:String>
+  <x:String x:Key="L.Analysis.Subtitle">按来源、层级与前缀聚合，支持检索与规则筛选</x:String>
+  <x:String x:Key="L.Analysis.Total">子域名总数</x:String>
+  <x:String x:Key="L.Analysis.Sources">数据源</x:String>
+  <x:String x:Key="L.Analysis.Resolved">已解析 IP</x:String>
+  <x:String x:Key="L.Analysis.Alive">存活主机</x:String>
+  <x:String x:Key="L.Analysis.SourceDist">来源分布</x:String>
+  <x:String x:Key="L.Analysis.Prefix">前缀聚类</x:String>
+  <x:String x:Key="L.Analysis.Depth">层级分布</x:String>
+  <x:String x:Key="L.Analysis.Query">检索表达式</x:String>
+  <x:String x:Key="L.Analysis.QueryHint">支持子串匹配，空格分隔多个关键词</x:String>
+  <x:String x:Key="L.Analysis.Rule">快速筛选</x:String>
+  <x:String x:Key="L.Analysis.Rule.All">全部</x:String>
+  <x:String x:Key="L.Analysis.Rule.Sensitive">敏感前缀</x:String>
+  <x:String x:Key="L.Analysis.Rule.Deep">深层子域</x:String>
+  <x:String x:Key="L.Analysis.Rule.Resolved">有 IP</x:String>
+  <x:String x:Key="L.Analysis.Rule.Alive">存活</x:String>
+  <x:String x:Key="L.Analysis.Empty">当前没有可分析的结果</x:String>
+  <x:String x:Key="L.Analysis.Matched">命中 {0} / {1}</x:String>
+
+  <!-- 联动页 -->
+  <x:String x:Key="L.Pipe.Title">工具联动</x:String>
+  <x:String x:Key="L.Pipe.Subtitle">把枚举结果送入 httpx 探测存活，或交给 nuclei 扫描漏洞</x:String>
+  <x:String x:Key="L.Pipe.Source">输入范围</x:String>
+  <x:String x:Key="L.Pipe.Source.All">全部结果</x:String>
+  <x:String x:Key="L.Pipe.Source.Selected">选中项</x:String>
+  <x:String x:Key="L.Pipe.Source.Alive">仅存活</x:String>
+  <x:String x:Key="L.Pipe.Source.New">仅新增</x:String>
+  <x:String x:Key="L.Pipe.Run">运行</x:String>
+  <x:String x:Key="L.Pipe.Stop">停止</x:String>
+  <x:String x:Key="L.Pipe.ToolMissing">未配置 {0} 路径</x:String>
+  <x:String x:Key="L.Pipe.Output">运行输出</x:String>
+  <x:String x:Key="L.Pipe.Merge">回写结果</x:String>
+  <x:String x:Key="L.Pipe.Merged">已回写 {0} 条</x:String>
+  <x:String x:Key="L.Pipe.NoTarget">没有可投递的目标</x:String>
+  <x:String x:Key="L.Pipe.Threads">并发数</x:String>
+  <x:String x:Key="L.Pipe.RateLimit">限速 / 秒</x:String>
+  <x:String x:Key="L.Pipe.Severity">严重级别</x:String>
+  <x:String x:Key="L.Pipe.Tags">模板标签</x:String>
+  <x:String x:Key="L.Pipe.Probe">存活探测</x:String>
+  <x:String x:Key="L.Pipe.Scan">漏洞扫描</x:String>
+  <x:String x:Key="L.Pipe.Empty">暂无输出</x:String>
+  <x:String x:Key="L.Pipe.Detail">详情</x:String>
+  <x:String x:Key="L.Pipe.Summary">命中 {0} 条</x:String>
+
+  <!-- 历史页 -->
+  <x:String x:Key="L.History.Title">历史任务</x:String>
+  <x:String x:Key="L.History.Subtitle">回看、对比与重跑历史扫描</x:String>
+  <x:String x:Key="L.History.Empty">暂无历史记录</x:String>
+  <x:String x:Key="L.History.Delete">删除</x:String>
+  <x:String x:Key="L.History.Rerun">重跑</x:String>
+  <x:String x:Key="L.History.Diff">对比上次</x:String>
+  <x:String x:Key="L.History.Added">新增</x:String>
+  <x:String x:Key="L.History.Removed">消失</x:String>
+  <x:String x:Key="L.History.Duration">耗时</x:String>
+  <x:String x:Key="L.History.Targets">目标</x:String>
+  <x:String x:Key="L.History.Detail">任务详情</x:String>
+  <x:String x:Key="L.History.Load">载入结果</x:String>
+  <x:String x:Key="L.History.Clear">清空历史</x:String>
+
+  <!-- 数据源页 -->
+  <x:String x:Key="L.Provider.Title">数据源与密钥</x:String>
+  <x:String x:Key="L.Provider.Subtitle">管理 provider-config.yaml 中的 API Key</x:String>
+  <x:String x:Key="L.Provider.Check">检测密钥</x:String>
+  <x:String x:Key="L.Provider.AddKey">添加密钥</x:String>
+  <x:String x:Key="L.Provider.Save">保存配置</x:String>
+  <x:String x:Key="L.Provider.Valid">已配置</x:String>
+  <x:String x:Key="L.Provider.Invalid">未配置</x:String>
+  <x:String x:Key="L.Provider.Unknown">未检测</x:String>
+  <x:String x:Key="L.Provider.NoKey">免密钥</x:String>
+  <x:String x:Key="L.Provider.Path">配置文件</x:String>
+  <x:String x:Key="L.Provider.Keys">密钥</x:String>
+  <x:String x:Key="L.Provider.Saved">配置已保存</x:String>
+  <x:String x:Key="L.Provider.NeedEngine">需要先配置 subfinder 路径</x:String>
+  <x:String x:Key="L.Provider.Checking">检测中</x:String>
+  <x:String x:Key="L.Provider.RemoveKey">移除</x:String>
+  <x:String x:Key="L.Provider.KeyPlaceholder">粘贴 API Key</x:String>
+
+  <!-- 设置页 -->
+  <x:String x:Key="L.Settings.Title">设置</x:String>
+  <x:String x:Key="L.Settings.Subtitle">引擎路径、外观与数据存储</x:String>
+  <x:String x:Key="L.Settings.Engine">引擎路径</x:String>
+  <x:String x:Key="L.Settings.Subfinder">subfinder</x:String>
+  <x:String x:Key="L.Settings.Httpx">httpx</x:String>
+  <x:String x:Key="L.Settings.Nuclei">nuclei</x:String>
+  <x:String x:Key="L.Settings.Browse">浏览</x:String>
+  <x:String x:Key="L.Settings.Verify">检测</x:String>
+  <x:String x:Key="L.Settings.Theme">主题</x:String>
+  <x:String x:Key="L.Settings.Theme.Dark">深色</x:String>
+  <x:String x:Key="L.Settings.Theme.Light">浅色</x:String>
+  <x:String x:Key="L.Settings.Theme.System">跟随系统</x:String>
+  <x:String x:Key="L.Settings.Language">语言</x:String>
+  <x:String x:Key="L.Settings.Notify">提醒</x:String>
+  <x:String x:Key="L.Settings.NotifyHint">扫描结束后闪烁任务栏</x:String>
+  <x:String x:Key="L.Settings.Appearance">外观</x:String>
+  <x:String x:Key="L.Settings.Data">数据目录</x:String>
+  <x:String x:Key="L.Settings.Open">打开目录</x:String>
+  <x:String x:Key="L.Settings.Saved">已保存</x:String>
+  <x:String x:Key="L.Settings.Verified">检测通过 · {0}</x:String>
+  <x:String x:Key="L.Settings.VerifyFailed">无法执行该文件</x:String>
+  <x:String x:Key="L.Settings.About">关于</x:String>
+  <x:String x:Key="L.Settings.AboutText">SubfinderGUI 是 subfinder 的桌面外壳，扫描能力全部由 subfinder 提供。请仅在获得授权的目标上使用。</x:String>
+
+  <!-- 通用 -->
+  <x:String x:Key="L.Common.Cancel">取消</x:String>
+  <x:String x:Key="L.Common.Close">关闭</x:String>
+  <x:String x:Key="L.Common.Copy">复制</x:String>
+  <x:String x:Key="L.Common.Copied">已复制</x:String>
+  <x:String x:Key="L.Common.Items">{0} 条</x:String>
+  <x:String x:Key="L.Common.Confirm">确认</x:String>
+  <x:String x:Key="L.Common.Elapsed">用时 {0}</x:String>
+  <x:String x:Key="L.Common.None">无</x:String>
+
+</ResourceDictionary>

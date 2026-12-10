@@ -1,0 +1,190 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SubfinderGUI.ViewModels"
+             xmlns:models="using:SubfinderGUI.Models"
+             xmlns:svc="using:SubfinderGUI.Services"
+             x:Class="SubfinderGUI.Views.Pages.AnalysisPage"
+             x:DataType="vm:AnalysisViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,204,*" RowSpacing="14" Margin="26,22,26,22">
+
+    <StackPanel Grid.Row="0" Spacing="3">
+      <TextBlock Text="{DynamicResource L.Analysis.Title}" Classes="h1" />
+      <TextBlock Text="{DynamicResource L.Analysis.Subtitle}" Classes="caption" />
+    </StackPanel>
+
+    <UniformGrid Grid.Row="1" Columns="4">
+      <Border Classes="statCard" Margin="0,0,12,0">
+        <StackPanel Spacing="2">
+          <TextBlock Text="{DynamicResource L.Analysis.Total}" Classes="caption" />
+          <TextBlock Text="{Binding Total}" Classes="stat" />
+        </StackPanel>
+      </Border>
+      <Border Classes="statCard" Margin="0,0,12,0">
+        <StackPanel Spacing="2">
+          <TextBlock Text="{DynamicResource L.Analysis.Sources}" Classes="caption" />
+          <TextBlock Text="{Binding SourceCount}" Classes="stat" />
+        </StackPanel>
+      </Border>
+      <Border Classes="statCard" Margin="0,0,12,0">
+        <StackPanel Spacing="2">
+          <TextBlock Text="{DynamicResource L.Analysis.Resolved}" Classes="caption" />
+          <TextBlock Text="{Binding ResolvedCount}" Classes="stat" />
+        </StackPanel>
+      </Border>
+      <Border Classes="statCard">
+        <StackPanel Spacing="2">
+          <TextBlock Text="{DynamicResource L.Analysis.Alive}" Classes="caption" />
+          <TextBlock Text="{Binding AliveCount}" Classes="stat" />
+        </StackPanel>
+      </Border>
+    </UniformGrid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="1.35*,1*,0.8*" ColumnSpacing="12">
+
+      <Border Classes="card" Padding="16,14">
+        <Grid RowDefinitions="Auto,*" RowSpacing="8">
+          <TextBlock Text="{DynamicResource L.Analysis.SourceDist}" Classes="h2" />
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding SourceStats}" Margin="0,0,10,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="svc:SourceStat">
+                  <DockPanel Margin="0,3">
+                    <TextBlock DockPanel.Dock="Left" Width="104" Text="{Binding Name}" Classes="caption"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <TextBlock DockPanel.Dock="Right" Width="54" Text="{Binding Count}" Classes="mono"
+                               FontSize="11" TextAlignment="Right" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <ProgressBar Value="{Binding Ratio}" Maximum="1"
+                                 Margin="10,0" Height="6" VerticalAlignment="Center" />
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="1" Classes="card" Padding="16,14">
+        <Grid RowDefinitions="Auto,*" RowSpacing="8">
+          <TextBlock Text="{DynamicResource L.Analysis.Prefix}" Classes="h2" />
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding PrefixStats}" Margin="0,0,10,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="svc:PrefixStat">
+                  <DockPanel Margin="0,3">
+                    <TextBlock DockPanel.Dock="Right" Width="54" Text="{Binding Count}" Classes="mono"
+                               FontSize="11" TextAlignment="Right" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="{Binding Prefix}" Classes="mono" FontSize="11.5"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="2" Classes="card" Padding="16,14">
+        <Grid RowDefinitions="Auto,*" RowSpacing="8">
+          <TextBlock Text="{DynamicResource L.Analysis.Depth}" Classes="h2" />
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding DepthStats}" Margin="0,0,10,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="svc:DepthStat">
+                  <DockPanel Margin="0,3">
+                    <TextBlock DockPanel.Dock="Left" Width="26" Text="{Binding Depth}" Classes="mono"
+                               FontSize="11.5" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock DockPanel.Dock="Right" Width="54" Text="{Binding Count}" Classes="mono"
+                               FontSize="11" TextAlignment="Right" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <ProgressBar Value="{Binding Ratio}" Maximum="1"
+                                 Margin="8,0" Height="6" VerticalAlignment="Center" />
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="3" Classes="card" Padding="0" ClipToBounds="True">
+      <Grid RowDefinitions="Auto,Auto,*">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="16,12,16,10">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBox Text="{Binding Query}" Width="300" MinHeight="30" Padding="9,5"
+                     Watermark="{DynamicResource L.Analysis.QueryHint}" />
+            <Border Classes="segmentGroup">
+              <StackPanel Orientation="Horizontal" Spacing="2">
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Analysis.Rule.All}"
+                              Command="{Binding ApplyRuleCommand}" CommandParameter="All"
+                              IsChecked="{Binding RuleKey, Converter={StaticResource Equals}, ConverterParameter=All, Mode=OneWay}" />
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Analysis.Rule.Sensitive}"
+                              Command="{Binding ApplyRuleCommand}" CommandParameter="Sensitive"
+                              IsChecked="{Binding RuleKey, Converter={StaticResource Equals}, ConverterParameter=Sensitive, Mode=OneWay}" />
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Analysis.Rule.Deep}"
+                              Command="{Binding ApplyRuleCommand}" CommandParameter="Deep"
+                              IsChecked="{Binding RuleKey, Converter={StaticResource Equals}, ConverterParameter=Deep, Mode=OneWay}" />
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Analysis.Rule.Resolved}"
+                              Command="{Binding ApplyRuleCommand}" CommandParameter="Resolved"
+                              IsChecked="{Binding RuleKey, Converter={StaticResource Equals}, ConverterParameter=Resolved, Mode=OneWay}" />
+                <ToggleButton Classes="segment" Content="{DynamicResource L.Analysis.Rule.Alive}"
+                              Command="{Binding ApplyRuleCommand}" CommandParameter="Alive"
+                              IsChecked="{Binding RuleKey, Converter={StaticResource Equals}, ConverterParameter=Alive, Mode=OneWay}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="{Binding MatchedText}" Classes="caption" VerticalAlignment="Center" />
+            <Button Classes="icon" Command="{Binding ClearQueryCommand}">
+              <Path Data="{DynamicResource Icon.Close}" Stroke="{DynamicResource TextSecondaryBrush}"
+                    StrokeThickness="1.5" Width="13" Height="13" Stretch="Uniform" />
+            </Button>
+          </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceAltBrush}" Padding="16,0">
+          <Grid ColumnDefinitions="*,170,130,86" Height="28">
+            <TextBlock Text="{DynamicResource L.Scan.ColHost}" Classes="caption" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{DynamicResource L.Scan.ColSource}" Classes="caption" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Text="{DynamicResource L.Scan.ColIp}" Classes="caption" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="3" Text="{DynamicResource L.Scan.ColStatus}" Classes="caption" VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+
+        <Panel Grid.Row="2">
+          <ListBox ItemsSource="{Binding Matched}" Background="Transparent" BorderThickness="0" Padding="0,2">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="models:SubdomainResult">
+                <Grid ColumnDefinitions="*,170,130,86" Height="30" Margin="16,0">
+                  <TextBlock Text="{Binding Host}" Classes="mono" VerticalAlignment="Center"
+                             TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="1" Text="{Binding PrimarySource}" Classes="caption"
+                             VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0" />
+                  <TextBlock Grid.Column="2" Text="{Binding Ip}" Classes="mono" FontSize="11"
+                             Foreground="{DynamicResource TextSecondaryBrush}"
+                             VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="3" Text="{Binding StatusDisplay}" Classes="mono" FontSize="11"
+                             Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+
+          <TextBlock Text="{DynamicResource L.Analysis.Empty}" Classes="muted"
+                     IsVisible="{Binding !HasData}"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Panel>
+      </Grid>
+    </Border>
+
+  </Grid>
+</UserControl>

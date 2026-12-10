@@ -1,0 +1,64 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- 深色主题：低饱和底色 + 单一强调色，避免大面积高亮 -->
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="AppBackgroundBrush" Color="#0C1016" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#141A24" />
+      <SolidColorBrush x:Key="SurfaceAltBrush" Color="#1A2130" />
+      <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#1F2735" />
+      <SolidColorBrush x:Key="SurfaceSelectedBrush" Color="#16233C" />
+      <SolidColorBrush x:Key="BorderBrushSoft" Color="#212A38" />
+      <SolidColorBrush x:Key="BorderBrushStrong" Color="#2C3747" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E9EEF6" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#95A1B4" />
+      <SolidColorBrush x:Key="TextTertiaryBrush" Color="#66717F" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#4C8DFF" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#6BA1FF" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#17233A" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#34D399" />
+      <SolidColorBrush x:Key="SuccessSoftBrush" Color="#10241E" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24" />
+      <SolidColorBrush x:Key="WarningSoftBrush" Color="#2A2312" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#F87171" />
+      <SolidColorBrush x:Key="DangerSoftBrush" Color="#2A1618" />
+      <SolidColorBrush x:Key="InfoBrush" Color="#38BDF8" />
+      <SolidColorBrush x:Key="ScrimBrush" Color="#B3000000" />
+    </ResourceDictionary>
+
+    <!-- 浅色主题：白卡片 + 灰蓝底，强调色加深保证对比度 -->
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F3F5F9" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SurfaceAltBrush" Color="#F7F9FC" />
+      <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#EDF1F7" />
+      <SolidColorBrush x:Key="SurfaceSelectedBrush" Color="#E8EFFD" />
+      <SolidColorBrush x:Key="BorderBrushSoft" Color="#E4E9F0" />
+      <SolidColorBrush x:Key="BorderBrushStrong" Color="#CFD7E3" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#586479" />
+      <SolidColorBrush x:Key="TextTertiaryBrush" Color="#8B95A6" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#2563EB" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#1D4ED8" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#E8EFFD" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#059669" />
+      <SolidColorBrush x:Key="SuccessSoftBrush" Color="#E4F5EE" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#B45309" />
+      <SolidColorBrush x:Key="WarningSoftBrush" Color="#FCF2E2" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#DC2626" />
+      <SolidColorBrush x:Key="DangerSoftBrush" Color="#FCEBEB" />
+      <SolidColorBrush x:Key="InfoBrush" Color="#0284C7" />
+      <SolidColorBrush x:Key="ScrimBrush" Color="#59000000" />
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+  <FontFamily x:Key="MonoFontFamily">Cascadia Mono,Consolas,Menlo,DejaVu Sans Mono,monospace</FontFamily>
+
+  <CornerRadius x:Key="RadiusSm">6</CornerRadius>
+  <CornerRadius x:Key="RadiusMd">9</CornerRadius>
+  <CornerRadius x:Key="RadiusLg">13</CornerRadius>
+
+</ResourceDictionary>
