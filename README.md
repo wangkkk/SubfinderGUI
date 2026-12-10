@@ -140,7 +140,7 @@ Temporary target lists and tool output go to the system temporary directory (for
 - **Key status is inferred, not validated.** `subfinder` v2.17.0 has no `-ck` flag despite what its README says, so the app derives status from the catalog's `keyRequirement` field and whether a key is present. An invalid key is only detected when a scan runs.
 - **Windows is the tested platform.** The project has CI builds for Linux and macOS, but the UI has not been fully verified on those platforms.
 - **The engine is not bundled.** The app and engine versions may differ; the sidebar shows the version detected from the configured binary.
-- **Pipeline requires httpx / nuclei.** Neither tool is downloaded by the app. If a path is not configured, the app shows a warning instead of failing silently.
+- **Pipeline requires httpx / nuclei.** Neither tool is downloaded by the app. If a path is not configured, the app shows a warning.
 
 ## License
 
