@@ -43,7 +43,14 @@ SubfinderGUI is a **shell, not a reimplementation**. Every lookup is performed b
 | **Engine** | [subfinder](https://github.com/projectdiscovery/subfinder/releases) v2.x — developed and tested against **v2.17.0** |
 | **Optional** | [httpx](https://github.com/projectdiscovery/httpx) and [nuclei](https://github.com/projectdiscovery/nuclei) for the pipeline page |
 
-SubfinderGUI does **not** download or bundle the engine. Point it at your own binary in **Settings → Engine paths**.
+SubfinderGUI does **not** download or bundle the engine — you install it yourself. There is no fixed directory: the app only needs a path to the binary.
+
+1. Download the Windows archive from the [subfinder releases page](https://github.com/projectdiscovery/subfinder/releases) (for example `subfinder_2.17.0_windows_amd64.zip`).
+2. Extract `subfinder.exe` anywhere. A folder on your `PATH` is the most convenient; `%USERPROFILE%\go\bin`, `%USERPROFILE%\bin` and `C:\ProgramData\chocolatey\bin` are also recognised.
+3. Launch SubfinderGUI. On **first run only** — when `settings.json` does not exist yet — it searches those locations and fills the path in automatically.
+4. If the path is still empty or wrong, open **Settings → Engine paths** and browse to `subfinder.exe`. The **Verify** button re-probes without restarting.
+
+The chip at the bottom of the sidebar turns green with the detected version once the engine responds; if it stays grey, the path is wrong. The same applies to `httpx.exe` and `nuclei.exe`, which are optional and only used by the pipeline page.
 
 ## Quick start
 
@@ -54,9 +61,7 @@ dotnet build
 dotnet run --project src/SubfinderGUI
 ```
 
-On first launch, open **Settings** and set the path to `subfinder.exe`. The chip at the bottom of the sidebar turns green with the detected version once the engine responds.
-
-Then: paste a domain into **Targets**, pick a preset, hit **Start scan**.
+On first launch, confirm the engine path picked up in **Settings**. Then paste a domain into **Targets**, pick a preset, and hit **Start scan**.
 
 > Use this only against targets you are authorised to test. Passive enumeration still touches third-party data sources on your behalf.
 

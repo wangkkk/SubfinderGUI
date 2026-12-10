@@ -43,7 +43,14 @@ SubfinderGUI 是**外壳，不是重写**。所有查询都由你指定的 `subf
 | **引擎** | [subfinder](https://github.com/projectdiscovery/subfinder/releases) v2.x，开发与测试基于 **v2.17.0** |
 | **可选** | [httpx](https://github.com/projectdiscovery/httpx) 和 [nuclei](https://github.com/projectdiscovery/nuclei)，用于联动页 |
 
-应用**不下载也不内置**引擎，需要在「设置 → 引擎路径」里指向你自己的二进制。
+应用**不下载也不内置**引擎，需要你自己装。没有指定目录这一说：应用只需要一个能指向该二进制的路径。
+
+1. 到 [subfinder 发布页](https://github.com/projectdiscovery/subfinder/releases) 下载 Windows 压缩包（例如 `subfinder_2.17.0_windows_amd64.zip`）。
+2. 把 `subfinder.exe` 解压到任意位置。放在 `PATH` 里的某个目录最省事；`%USERPROFILE%\go\bin`、`%USERPROFILE%\bin`、`C:\ProgramData\chocolatey\bin` 也能被识别。
+3. 启动 SubfinderGUI。**仅首次运行**（`settings.json` 尚不存在时）会自动在上述位置查找并填好路径。
+4. 如果路径仍为空或不对，打开**设置 → 引擎路径**，手动选中 `subfinder.exe`。点**检测**可以重新探测，不用重启。
+
+引擎响应正常时，侧边栏底部的状态块会变绿并显示探测到的版本号；一直是灰色说明路径不对。`httpx.exe` 和 `nuclei.exe` 同理，两者都是可选的，只用于联动页。
 
 ## 快速开始
 
@@ -54,9 +61,7 @@ dotnet build
 dotnet run --project src/SubfinderGUI
 ```
 
-首次启动后打开**设置**，把 `subfinder.exe` 的路径填上。引擎响应正常时，侧边栏底部的状态块会变绿并显示探测到的版本号。
-
-然后在**扫描**页填入域名、选一个预设、点**开始扫描**。
+首次启动后到**设置**里确认一下自动填入的引擎路径。然后在**扫描**页填入域名、选一个预设、点**开始扫描**。
 
 > 请只在获得授权的目标上使用。被动枚举同样会以你的名义访问第三方数据源。
 
