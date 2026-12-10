@@ -1,41 +1,102 @@
-name: build
+name: Build and Release
 
 on:
   push:
     branches: [main, master]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to create (for example v1.0.0)"
+        required: true
+        default: "v1.0.0"
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_VERSION: "9.0.x"
 
 jobs:
-  build:
+  test:
+    name: Test
     runs-on: windows-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "9.0.x"
-
+          dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Restore
         run: dotnet restore
-
-      - name: Build
-        run: dotnet build -c Release --no-restore
-
-      # 集成测试在找不到 subfinder 时会自动跳过，因此 CI 无需安装引擎。
       - name: Test
-        run: dotnet test -c Release --no-build --verbosity normal
+        run: dotnet test -c Release --verbosity normal
 
-      - name: Publish
+  publish:
+    name: Publish ${{ matrix.rid }}
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: macos-latest
+            rid: osx-arm64
+          - os: macos-15-intel
+            rid: osx-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Publish self-contained single-file app
         run: >
           dotnet publish src/SubfinderGUI/SubfinderGUI.csproj
-          -c Release -r win-x64 --self-contained true
+          -c Release
+          -r ${{ matrix.rid }}
+          --self-contained true
           -p:PublishSingleFile=true
           -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
           -o publish
-
+      - name: Package
+        shell: pwsh
+        run: |
+          $version = "${{ github.event.inputs.release_tag || github.ref_name }}"
+          $archive = "SubfinderGUI-$version-${{ matrix.rid }}.zip"
+          Compress-Archive -Path publish/* -DestinationPath $archive -Force
       - uses: actions/upload-artifact@v4
         with:
-          name: SubfinderGUI-win-x64
-          path: publish/SubfinderGUI.exe
+          name: package-${{ matrix.rid }}
+          path: SubfinderGUI-*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Create GitHub Release
+    needs: publish
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: package-*
+          merge-multiple: true
+      - name: Create release and upload packages
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          target_commitish: main
+          name: SubfinderGUI ${{ github.event.inputs.release_tag || github.ref_name }}
+          generate_release_notes: true
+          make_latest: true
+          files: release-assets/*.zip
